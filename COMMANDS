@@ -1,0 +1,8 @@
+ansible-playbook playbooks/apt.yml --user pi --ask-pass --ask-become-pass
+ansible-playbook playbooks/installs.yml --user pi --ask-pass --ask-become-pass
+ 2127  ssh-copy-id
+ 2128  ssh-copy-id -i ~/.ssh/id_rsa.pub pi@192.168.1.10
+ 2130  ssh-copy-id -i ~/.ssh/id_rsa.pub pi@192.168.1.11
+ 2131  ssh-copy-id -i ~/.ssh/id_rsa.pub pi@192.168.1.12
+ 2132  ssh-copy-id -i ~/.ssh/id_rsa.pub pi@192.168.1.13
+ 2136  history | fgrep ssh-copy >> COMMANDS

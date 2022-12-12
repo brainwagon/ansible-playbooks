@@ -1,0 +1,21 @@
+- name: Ansible apt module examples
+  hosts: pis
+  become: yes
+  tasks:
+    - name: Ansible apt to install multiple packages 
+      register: updatesys
+      apt:
+        update_cache: yes
+        name:
+          - figlet
+          - curl
+          - screen
+          - wget
+          - update-manager-core
+          - powertop
+          - nmap
+          - netdiscover
+          - git
+          - lxc
+        state: present
+
