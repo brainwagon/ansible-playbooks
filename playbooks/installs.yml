@@ -1,5 +1,6 @@
 - name: Ansible apt module examples
   hosts: pis
+  remote_user: pi
   become: yes
   tasks:
     - name: Ansible apt to install multiple packages 
