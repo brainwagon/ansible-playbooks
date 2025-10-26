@@ -7,6 +7,7 @@ This repository contains a collection of Ansible playbooks for various system ad
 *   **apt.yml**: Updates the apt cache and upgrades all packages on Debian/Ubuntu systems.
 *   **docker.yml**: Installs Docker and Docker Compose.
 *   **installs.yml**: A general playbook for installing a list of specified packages.
+*   **reboot.yml**: Reboots all hosts in the `pis` inventory group.
 
 ## Usage
 
@@ -44,4 +45,7 @@ ansible-playbook -i inventory playbooks/apt.yml
 
 # Run the docker playbook against a specific host
 ansible-playbook -i inventory -l my-docker-host playbooks/docker.yml
+
+# Reboot all hosts in the pis inventory group
+ansible-playbook -i inventory playbooks/reboot.yml
 ```
