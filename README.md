@@ -14,6 +14,16 @@ To use these playbooks, you will need to have Ansible installed and an inventory
 
 **Note:** The `inventory` file is not included in this repository for security reasons. You will need to create your own.
 
+### Host Key Checking
+
+When you run a playbook for the first time, you may get an error about the authenticity of the host not being established. This is because the host's SSH key is not in your `known_hosts` file.
+
+To fix this, you can use the `ssh-keyscan` command to add the host keys to your `known_hosts` file. You can do this for all the hosts in your inventory with the following command:
+
+```bash
+ssh-keyscan -f inventory >> ~/.ssh/known_hosts
+```
+
 **Example:**
 
 ```bash
