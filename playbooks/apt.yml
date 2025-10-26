@@ -1,5 +1,6 @@
 - name: Update apt, upgrade, and reboot if necessary
   hosts: pis
+  remote_user: pi
   become: yes
   tasks:
     - name: apt
