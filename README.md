@@ -24,6 +24,18 @@ To fix this, you can use the `ssh-keyscan` command to add the host keys to your 
 ssh-keyscan -f inventory >> ~/.ssh/known_hosts
 ```
 
+### Passwordless Sudo
+
+These playbooks require root privileges to run. To allow Ansible to run these playbooks without asking for a password, you should configure passwordless sudo for the `pi` user on each of your remote machines.
+
+To do this, SSH into each of your remote machines and run the following command:
+
+```bash
+echo 'pi ALL=(ALL) NOPASSWD: ALL' | sudo tee /etc/sudoers.d/010_pi-nopasswd
+```
+
+This will allow the `pi` user to run sudo commands without a password, which is necessary for Ansible to work correctly.
+
 **Example:**
 
 ```bash
