@@ -1,0 +1,7 @@
+- name: Reboot all pis
+  hosts: pis
+  remote_user: pi
+  become: yes
+  tasks:
+    - name: Reboot the server
+      ansible.builtin.reboot:
